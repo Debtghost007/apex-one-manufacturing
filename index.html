@@ -1,0 +1,888 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="dark" />
+<meta name="description" content="Apex One Manufacturing LLC — large-scale 3D printing in Houston, Texas. Monumental statues, movie props, trade show centerpieces, medallions, architectural models — printed, finished and installed." />
+<link rel="icon" href="assets/logo.png" />
+<title>Apex One Manufacturing — Large-Scale 3D Printing, Houston TX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Barlow:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#0d0c0a; --bg-2:#14120e; --bg-3:#1a1712; --panel:#171410;
+  --line:#2c271e; --line-soft:#221e17;
+  --ink:#f2ede3; --ink-2:#c9c0ae; --ink-3:#9a8f78;
+  --amber:#e2a63d; --amber-2:#f0bc58; --amber-deep:#b97f22;
+  --font-display:"Oswald","Arial Narrow",sans-serif;
+  --font-body:"Barlow","Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font-body);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--font-display);margin:0;text-transform:uppercase}
+p{margin:0}
+button{font-family:inherit}
+.wrap{width:min(1240px,100% - 40px);margin-inline:auto}
+::selection{background:var(--amber);color:#171106}
+.topbar{position:sticky;top:0;z-index:60;background:rgba(13,12,10,.94);backdrop-filter:blur(12px);border-bottom:1px solid var(--line-soft)}
+.topbar-in{display:flex;align-items:center;gap:22px;min-height:72px;padding-block:8px}
+.brand{display:flex;align-items:center;gap:13px;text-decoration:none;flex:none}
+.brand img{width:44px;height:52px;object-fit:contain}
+.brand .wm-top{font-family:var(--font-display);font-weight:700;font-size:23px;letter-spacing:.06em;line-height:1}
+.brand .wm-top em{font-style:normal;color:var(--amber)}
+.brand .wm-sub{display:block;margin-top:3px;font-size:10px;font-weight:600;letter-spacing:.42em;color:var(--ink-3);text-transform:uppercase}
+.topnav{display:flex;gap:2px;margin-left:auto;flex-wrap:wrap}
+.topnav a{text-decoration:none;padding:10px 13px;min-height:42px;display:inline-flex;align-items:center;font-family:var(--font-display);font-weight:500;font-size:14px;letter-spacing:.13em;text-transform:uppercase;color:var(--ink-2);border-bottom:2px solid transparent}
+.topnav a:hover{color:var(--amber-2)}
+.topnav a.on{color:var(--amber-2);border-bottom-color:var(--amber)}
+.top-phone{flex:none;text-decoration:none;display:inline-flex;align-items:center;gap:9px;min-height:42px;padding:8px 15px;border:1px solid var(--amber-deep);font-family:var(--font-display);font-weight:600;font-size:14.5px;letter-spacing:.07em;color:var(--amber-2)}
+.top-phone:hover{background:rgba(226,166,61,.1)}
+.top-phone svg{width:15px;height:15px;flex:none}
+.view{display:none}
+.view.active{display:block;animation:viewIn .55s cubic-bezier(.22,.8,.3,1) both}
+@keyframes viewIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.view.active{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:14px 30px;font-family:var(--font-display);font-weight:600;font-size:16px;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;border:1px solid transparent;cursor:pointer;background:none}
+.btn-amber{background:var(--amber);color:#171106}
+.btn-amber:hover{background:var(--amber-2)}
+.btn-ghost{border-color:rgba(242,237,227,.45);color:var(--ink);background:rgba(10,9,7,.4)}
+.btn-ghost:hover{border-color:var(--amber);color:var(--amber-2)}
+.kicker{font-family:var(--font-display);font-weight:500;font-size:13.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber);display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.kicker::after{content:"";height:1px;width:56px;background:var(--amber-deep)}
+.page-head{padding:clamp(52px,7vw,84px) 0 clamp(30px,4vw,44px)}
+.page-head h1{font-size:clamp(40px,6vw,64px);font-weight:700;line-height:1.02}
+.page-head p{margin-top:16px;font-size:18.5px;color:var(--ink-2);max-width:640px}
+.section{padding:clamp(56px,8vw,96px) 0}
+.section-head{max-width:760px;margin-bottom:clamp(34px,4.5vw,52px)}
+.section-head h2{font-size:clamp(36px,5.2vw,56px);font-weight:700;line-height:1.03}
+.section-head p{margin-top:14px;font-size:18px;color:var(--ink-2);max-width:620px}
+.crumb{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-2);margin-bottom:22px;min-height:44px}
+.crumb:hover{color:var(--amber)}
+.hero{position:relative;background:#000;overflow:hidden}
+.hero-video{position:relative;width:100%;aspect-ratio:16/9;background:#000}
+.hero-video video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+.hero-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;justify-content:center;background:none;border:none;cursor:pointer;padding:10px}
+.hero-play .ring{width:84px;height:84px;flex:none;border-radius:50%;border:2px solid var(--amber);background:rgba(10,9,7,.55);display:flex;align-items:center;justify-content:center;transition:transform .25s ease,background .25s ease;backdrop-filter:blur(4px)}
+.hero-play:hover .ring,.hero-play:focus-visible .ring{transform:scale(1.07);background:rgba(226,166,61,.22)}
+.hero-play .ring svg{width:32px;height:32px;margin-left:4px}
+.hero-play.hidden{display:none}
+.hero-below{background:var(--bg);padding:clamp(34px,5vw,54px) 0 clamp(30px,4vw,44px)}
+.hero-below .hk{font-family:var(--font-display);font-weight:500;font-size:13.5px;letter-spacing:.34em;text-transform:uppercase;color:var(--amber-2);display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hero-below .hk::before{content:"";width:44px;height:2px;background:var(--amber)}
+.hero-below h1{font-size:clamp(46px,7.5vw,88px);font-weight:700;line-height:.98}
+.hero-below h1 .dot{color:var(--amber)}
+.hero-below p{margin-top:14px;max-width:620px;font-size:clamp(16.5px,2vw,20px);color:var(--ink-2)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.factory-video{margin:0 0 clamp(36px,5vw,52px);border:1px solid var(--line-soft);background:#000;overflow:hidden}
+.factory-video video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.factory-video figcaption{padding:14px 18px;font-size:14.5px;color:var(--ink-3);background:var(--panel)}
+.factory-video figcaption b{color:var(--amber-2);font-family:var(--font-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;display:block;margin-bottom:2px}
+.showcase-still{margin:0 0 clamp(30px,4vw,44px);overflow:hidden;border:1px solid var(--line-soft);background:#000}
+.showcase-still img{width:100%;aspect-ratio:16/8.6;object-fit:cover;object-position:center 62%}
+.showcase-still figcaption{padding:14px 18px;font-size:14.5px;color:var(--ink-3);background:var(--panel)}
+.sound-btn{position:absolute;bottom:14px;right:14px;top:auto;z-index:6;display:none;align-items:center;gap:9px;min-height:46px;padding:10px 18px;background:rgba(10,9,7,.72);border:1px solid var(--amber-deep);color:var(--amber-2);font-family:var(--font-display);font-weight:600;font-size:13.5px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer;backdrop-filter:blur(6px)}
+.sound-btn.show{display:inline-flex}
+.sound-btn:hover{background:rgba(226,166,61,.16)}
+.sound-btn svg{width:17px;height:17px}
+.stat-strip{border-top:1px solid rgba(226,166,61,.28);background:var(--bg)}
+.stat-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.stat{padding:22px 22px 20px;border-left:1px solid var(--line-soft)}
+.stat:first-child{border-left:none;padding-left:0}
+.stat b{display:block;font-family:var(--font-display);font-weight:600;font-size:17px;letter-spacing:.05em;text-transform:uppercase}
+.stat span{display:block;margin-top:3px;font-size:14.5px;color:var(--ink-3);line-height:1.45}
+.tile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.tile{position:relative;display:block;text-decoration:none;background:var(--panel);border:1px solid var(--line-soft);overflow:hidden;text-align:left;width:100%;cursor:pointer;padding:0;color:var(--ink)}
+.tile figure{margin:0;aspect-ratio:3/2;overflow:hidden;background:#000}
+.tile figure img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.tile:hover figure img,.tile:focus-visible figure img{transform:scale(1.06)}
+.tile-body{padding:22px 24px 24px}
+.tile-num{font-family:var(--font-display);font-weight:600;font-size:12.5px;letter-spacing:.3em;color:var(--amber)}
+.tile h3{font-size:22px;font-weight:600;line-height:1.15;margin-top:6px}
+.tile p{margin-top:8px;font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.tile .go{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-family:var(--font-display);font-weight:600;font-size:13.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--amber-2);transition:gap .25s ease}
+.tile:hover .go{gap:14px}
+.diagram{aspect-ratio:3/2;display:flex;align-items:center;justify-content:center;background:repeating-linear-gradient(0deg,transparent 0 27px,rgba(226,166,61,.07) 27px 28px),repeating-linear-gradient(90deg,transparent 0 27px,rgba(226,166,61,.07) 27px 28px),#100e0a}
+.showcase-band{position:relative;overflow:hidden;border-block:1px solid var(--line-soft)}
+.showcase-band>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.showcase-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,10,8,.94) 0%,rgba(11,10,8,.8) 55%,rgba(11,10,8,.5) 100%)}
+.showcase-in{position:relative;z-index:2;padding:clamp(64px,9vw,104px) 0;max-width:660px}
+.showcase-in h2{font-size:clamp(36px,5.2vw,56px);font-weight:700;line-height:1.03}
+.showcase-in p{margin-top:16px;font-size:18px;color:#ddd5c3;max-width:560px}
+.cap-list{list-style:none;margin:28px 0 32px;padding:0}
+.cap-list li{display:flex;gap:14px;align-items:baseline;padding:13px 0;border-top:1px solid rgba(226,166,61,.22);font-size:16.5px;color:var(--ink-2)}
+.cap-list li b{color:var(--ink);font-weight:600}
+.cap-list .tick{color:var(--amber);font-family:var(--font-display);font-weight:700;flex:none}
+.work-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.work-strip .tile figure{aspect-ratio:4/3}
+.detail-hero{margin:0;overflow:hidden;border:1px solid var(--line-soft);background:#000}
+.detail-hero img{width:100%;aspect-ratio:16/8.2;object-fit:cover}
+.detail-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:clamp(32px,5vw,60px);align-items:start;padding:clamp(36px,5vw,56px) 0 clamp(64px,8vw,96px)}
+.detail-grid h2{font-size:clamp(30px,4vw,44px);font-weight:700;line-height:1.05}
+.detail-grid .lede{margin-top:14px;font-size:18.5px;color:var(--ink-2)}
+.detail-list{list-style:none;margin:26px 0 0;padding:0}
+.detail-list li{padding:14px 0;border-top:1px solid var(--line-soft)}
+.detail-list li b{display:block;font-family:var(--font-display);font-weight:600;font-size:16.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.detail-list li span{display:block;margin-top:3px;font-size:16px;color:var(--ink-2)}
+.spec-card{background:var(--panel);border:1px solid var(--line-soft);padding:28px 26px;position:sticky;top:96px}
+.spec-card h3{font-size:19px;font-weight:600;margin-bottom:14px}
+.spec-row{padding:11px 0;border-top:1px solid var(--line-soft);font-size:15.5px}
+.spec-row:first-of-type{border-top:none;padding-top:0}
+.spec-row span{display:block;font-family:var(--font-display);font-size:11.5px;font-weight:500;letter-spacing:.26em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.spec-row b{font-weight:600;color:var(--ink)}
+.spec-card .btn{width:100%;margin-top:20px}
+.work-grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px;padding-bottom:clamp(64px,8vw,96px)}
+.work-item{margin:0;overflow:hidden;background:var(--panel);border:1px solid var(--line-soft);padding:0;cursor:pointer;text-align:left;width:100%;display:flex;flex-direction:column;color:var(--ink)}
+.work-item img{width:100%;object-fit:cover;transition:transform .8s cubic-bezier(.22,.8,.3,1)}
+.work-item:hover img,.work-item:focus-visible img{transform:scale(1.04)}
+.work-item figcaption{padding:16px 20px 18px;font-family:var(--font-display);font-weight:500;font-size:15.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink)}
+.work-item figcaption small{display:block;margin-top:3px;font-family:var(--font-body);font-size:13.5px;letter-spacing:0;text-transform:none;color:var(--ink-2)}
+.w-a{grid-column:span 7}.w-b{grid-column:span 5}
+.w-c{grid-column:span 5}.w-d{grid-column:span 7}
+.w-e{grid-column:span 6}.w-f{grid-column:span 6}
+.w-a img,.w-d img{aspect-ratio:16/9.4}
+.w-b img,.w-c img{aspect-ratio:4/3.1}
+.w-e img,.w-f img{aspect-ratio:3/1.9}
+.orbit-wrap{background:#000;border:1px solid var(--line-soft);position:relative;overflow:hidden;touch-action:pan-y}
+.orbit-wrap video{width:100%;aspect-ratio:16/9;object-fit:cover;pointer-events:none;display:block}
+.orbit-hud{padding:14px 18px;background:var(--panel);border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.orbit-hud .hint{font-family:var(--font-display);font-weight:500;font-size:13.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--amber-2)}
+.orbit-track{flex:1;min-width:140px;height:4px;background:rgba(242,237,227,.18);position:relative}
+.orbit-fill{position:absolute;left:0;top:0;bottom:0;background:var(--amber);width:0%}
+.orbit-deg{font-family:var(--font-display);font-weight:600;font-size:15px;color:var(--ink);min-width:52px;text-align:right}
+.spin-btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:9px 16px;background:rgba(10,9,7,.7);border:1px solid var(--amber-deep);color:var(--amber-2);font-family:var(--font-display);font-weight:600;font-size:13px;letter-spacing:.16em;text-transform:uppercase;cursor:pointer}
+.spin-btn:hover{background:rgba(226,166,61,.15)}
+.printer-still{margin:0 0 clamp(36px,5vw,52px);overflow:hidden;border:1px solid var(--line-soft);background:#000}
+.printer-still img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.printer-still figcaption{padding:14px 18px;font-size:14.5px;color:var(--ink-3);background:var(--panel)}
+.printer-still figcaption b{color:var(--amber-2);font-family:var(--font-display);font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:12.5px;display:block;margin-bottom:2px}
+.process-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(36px,5vw,72px);align-items:start;padding-bottom:clamp(64px,8vw,96px)}
+.process-photo{margin:0;overflow:hidden;border:1px solid var(--line-soft)}
+.process-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.process-photo figcaption{padding:14px 18px;font-size:14.5px;color:var(--ink-3);background:var(--panel)}
+.process-photo + .process-photo{margin-top:20px}
+.steps{list-style:none;margin:6px 0 0;padding:0}
+.steps li{display:grid;grid-template-columns:58px 1fr;gap:18px;padding:20px 0;border-top:1px solid var(--line-soft)}
+.steps li:first-child{border-top:none;padding-top:4px}
+.step-num{font-family:var(--font-display);font-weight:700;font-size:34px;line-height:1;color:transparent;-webkit-text-stroke:1.5px var(--amber)}
+.steps h3{font-size:20px;font-weight:600;letter-spacing:.02em}
+.steps p{margin-top:4px;font-size:16px;color:var(--ink-2)}
+.about-grid{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(32px,5vw,60px);align-items:start;padding-bottom:clamp(40px,5vw,56px)}
+.about-grid .lede{font-size:19px;color:var(--ink-2)}
+.about-grid p + p{margin-top:16px;color:var(--ink-2);font-size:17px}
+.about-photo{margin:0;overflow:hidden;border:1px solid var(--line-soft)}
+.about-photo img{width:100%;aspect-ratio:3/2;object-fit:cover}
+.about-photo figcaption{padding:14px 18px;font-size:14.5px;color:var(--ink-3);background:var(--panel)}
+.values{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;padding-bottom:clamp(64px,8vw,96px)}
+.value{background:var(--panel);border:1px solid var(--line-soft);padding:26px 24px}
+.value b{display:block;font-family:var(--font-display);font-weight:600;font-size:18px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink)}
+.value span{display:block;margin-top:7px;font-size:15.5px;color:var(--ink-2);line-height:1.55}
+.quote-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:clamp(36px,5vw,64px);align-items:start;padding-bottom:clamp(64px,8vw,96px)}
+.quote-form{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{display:flex;flex-direction:column;gap:7px}
+.field.full{grid-column:1/-1}
+.field label{font-family:var(--font-display);font-weight:500;font-size:13px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2)}
+.field input,.field select,.field textarea{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-family:var(--font-body);font-size:16.5px;padding:13px 14px;min-height:50px;border-radius:3px;width:100%}
+.field textarea{min-height:110px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{outline:2px solid var(--amber);outline-offset:1px;border-color:var(--amber)}
+.config-summary{grid-column:1/-1;background:var(--bg-3);border:1px solid var(--amber-deep);padding:18px 20px}
+.config-summary h3{font-size:15px;font-weight:600;letter-spacing:.14em;color:var(--amber-2);margin-bottom:6px}
+.config-summary p{font-size:16px;color:var(--ink-2)}
+.form-note{grid-column:1/-1;font-size:15px;color:var(--ink-3)}
+.form-note b{color:var(--ink-2);font-weight:600}
+.submit-btn{grid-column:1/-1;justify-self:start}
+.thanks{display:none;border:1px solid var(--amber-deep);background:var(--bg-3);padding:34px 30px}
+.thanks.show{display:block}
+.thanks h3{font-size:26px;font-weight:600;color:var(--amber-2);margin-bottom:8px}
+.thanks p{color:var(--ink-2);font-size:16.5px}
+.contact-card{background:var(--panel);border:1px solid var(--line-soft);padding:30px 28px;position:sticky;top:96px}
+.contact-card h3{font-size:21px;font-weight:600;margin-bottom:18px}
+.contact-row{padding:13px 0;border-top:1px solid var(--line-soft)}
+.contact-row:first-of-type{border-top:none;padding-top:0}
+.contact-row span{display:block;font-family:var(--font-display);font-size:12px;font-weight:500;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-3);margin-bottom:3px}
+.contact-row a,.contact-row b{font-size:19px;font-weight:600;color:var(--ink);text-decoration:none}
+.contact-row a:hover{color:var(--amber-2)}
+.contact-card .fine{margin-top:18px;font-size:14.5px;color:var(--ink-3);line-height:1.55}
+.contact-logo{display:flex;align-items:center;gap:14px;margin-bottom:22px}
+.contact-logo img{width:52px;height:62px;object-fit:contain}
+footer{border-top:1px solid var(--line-soft);padding:44px 0 52px;background:var(--bg)}
+.foot-grid{display:flex;flex-wrap:wrap;gap:26px 48px;align-items:flex-start;justify-content:space-between}
+.foot-brand{display:flex;gap:15px;align-items:flex-start}
+.foot-brand img{width:46px;height:55px;object-fit:contain}
+.foot-brand .wm-top{font-family:var(--font-display);font-weight:700;font-size:20px;letter-spacing:.06em}
+.foot-brand .wm-top em{font-style:normal;color:var(--amber)}
+.foot-brand p{margin-top:5px;font-size:14.5px;color:var(--ink-3);max-width:330px}
+.foot-nav{display:flex;flex-wrap:wrap;gap:6px 22px}
+.foot-nav a{text-decoration:none;font-family:var(--font-display);font-size:13.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2);padding:8px 0;min-height:40px;display:inline-flex;align-items:center}
+.foot-nav a:hover{color:var(--amber-2)}
+.foot-meta{font-size:15px;color:var(--ink-2);line-height:1.9}
+.foot-meta a{text-decoration:none}
+.foot-meta a:hover{color:var(--amber-2)}
+.foot-legal{margin-top:30px;padding-top:20px;border-top:1px solid var(--line-soft);font-size:13.5px;color:var(--ink-3)}
+@media (max-width:1020px){
+  .tile-grid{grid-template-columns:repeat(2,1fr)}
+  .process-grid,.quote-grid,.detail-grid,.about-grid{grid-template-columns:1fr}
+  .spec-card,.contact-card{position:static}
+  .work-strip{grid-template-columns:repeat(2,1fr)}
+  .values{grid-template-columns:1fr}
+}
+@media (max-width:820px){
+  .brand .wm-sub{display:none}
+  .topbar-in{flex-wrap:wrap;gap:8px 14px}
+  .top-phone{margin-left:auto}
+  .topnav{order:3;flex-basis:100%;margin-left:0;display:flex;flex-wrap:wrap;gap:2px 4px;border-top:1px solid var(--line-soft);padding-top:6px}
+  .topnav a{padding:8px 10px;min-height:40px;font-size:13px;letter-spacing:.1em}
+}
+@media (max-width:760px){
+  .stat-grid{grid-template-columns:1fr 1fr}
+  .stat{padding:18px 16px 16px 0}
+  .stat:nth-child(odd){border-left:none}
+  .stat:nth-child(even){padding-left:16px}
+  .tile-grid{grid-template-columns:1fr}
+  .work-grid{grid-template-columns:1fr}
+  .w-a,.w-b,.w-c,.w-d,.w-e,.w-f{grid-column:1/-1}
+  .work-item img{aspect-ratio:16/10 !important}
+  .quote-form{grid-template-columns:1fr}
+  .hero-video{aspect-ratio:16/9}
+  .hero-play .ring{width:62px;height:62px}
+  .hero-play .ring svg{width:24px;height:24px}
+  .sound-btn{bottom:14px;right:8px;min-height:36px;padding:7px 10px;font-size:11.5px;letter-spacing:.12em;gap:6px}
+  .sound-btn svg{width:14px;height:14px}
+  .steps li{grid-template-columns:44px 1fr;gap:14px}
+  .step-num{font-size:27px}
+  .work-strip .tile h3{font-size:16px !important;line-height:1.25}
+  .work-strip .tile-body{padding:16px 16px 18px}
+}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="#/home" aria-label="Apex One Manufacturing — home">
+      <img src="assets/logo.png" alt="" />
+      <span><span class="wm-top">APEX <em>ONE</em></span><span class="wm-sub">Manufacturing</span></span>
+    </a>
+    <nav class="topnav" aria-label="Main">
+      <a href="#/home" data-nav="home">Home</a>
+      <a href="#/capabilities" data-nav="capabilities">Capabilities</a>
+      <a href="#/work" data-nav="work">The Work</a>
+      <a href="#/showcase" data-nav="showcase">360° Showcase</a>
+      <a href="#/process" data-nav="process">Process</a>
+      <a href="#/about" data-nav="about">About</a>
+      <a href="#/quote" data-nav="quote">Get a Quote</a>
+    </nav>
+    <a class="top-phone" href="tel:+17135550100">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+      (713) 555-0100
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<section class="view" id="view-home">
+  <div class="hero">
+    <div class="hero-video">
+      <video id="heroVideo" src="assets/commercial.mp4" poster="assets/commercial_poster.webp" loop playsinline preload="metadata" aria-label="Apex One Manufacturing commercial — tap play to watch with sound from the start"></video>
+      <button class="hero-play" id="heroPlay" type="button" aria-label="Play the Apex One commercial with sound">
+        <span class="ring"><svg viewBox="0 0 24 24" fill="#f0bc58" aria-hidden="true"><path d="M7 4.8v14.4c0 .9 1 1.5 1.8 1L20 13a1.2 1.2 0 0 0 0-2L8.8 3.9C8 3.4 7 4 7 4.8z"/></svg></span>
+      </button>
+      <button class="sound-btn" id="soundBtn" type="button" aria-pressed="false">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>
+        <span id="soundLabel">Mute</span>
+      </button>
+    </div>
+    <div class="hero-below">
+      <div class="wrap">
+        <p class="hk">Large-Scale 3D Printing · Houston, Texas</p>
+        <h1>We Print<br />Big<span class="dot">.</span></h1>
+        <p>Giant robots, oversized props of every kind, full-scale replicas, skyscraper models — printed in sections, assembled into one big piece, finished and installed from Houston, Texas. That's the film above. The pages behind it have the detail.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-amber" href="#/quote">Get a Quote</a>
+          <a class="btn btn-ghost" href="#/showcase" style="border-color:var(--amber-deep);color:var(--amber-2);background:none">Spin the Robot — 360°</a>
+          <a class="btn btn-ghost" href="#/work" style="border-color:var(--line);color:var(--ink);background:none">See the Work</a>
+          <a class="btn btn-ghost" href="#/capabilities" style="border-color:var(--line);color:var(--ink);background:none">Explore Capabilities</a>
+        </div>
+      </div>
+    </div>
+    <div class="stat-strip">
+      <div class="wrap"><div class="stat-grid">
+        <div class="stat"><b>Life-Size &amp; Larger</b><span>If you can stand next to it, we can print it.</span></div>
+        <div class="stat"><b>Printed in Sections</b><span>Finished seamless — no visible joins.</span></div>
+        <div class="stat"><b>Paint &amp; Metal-Plate</b><span>Full finishing shop under the same roof.</span></div>
+        <div class="stat"><b>All 50 States</b><span>Crated, shipped, and installed anywhere.</span></div>
+      </div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">What We Make</p>
+        <h2>Tap a Capability.<br />Go Inside It.</h2>
+        <p>Every capability has its own page — what it takes, how it's built, and the finish options. Pick one and step in.</p>
+      </div>
+      <div class="tile-grid" id="homeTiles"></div>
+    </div>
+  </div>
+
+  <div class="showcase-band">
+    <img src="assets/print_farm.webp" alt="" aria-hidden="true" loading="lazy" />
+    <div class="showcase-shade"></div>
+    <div class="wrap"><div class="showcase-in reveal">
+      <p class="kicker">The Shop</p>
+      <h2>One Roof. Print to Installed.</h2>
+      <p>Most large pieces pass through three or four vendors before they're done. Ours never leave the building until they're finished — that's how the seams vanish and the deadlines hold.</p>
+      <ul class="cap-list">
+        <li><span class="tick">—</span><span><b>Large-format printers and an in-house finishing shop</b> under one roof in Houston, Texas.</span></li>
+        <li><span class="tick">—</span><span><b>Built hollow and reinforced</b> — monumental presence without monumental weight.</span></li>
+        <li><span class="tick">—</span><span><b>Finishing done by hand</b> — paint, patina, and metal-plate looks matched to your reference.</span></li>
+      </ul>
+      <a class="btn btn-amber" href="#/showcase">Spin the Giant Robot — 360°</a>
+    </div></div>
+  </div>
+
+  <div class="section">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="kicker">The Work</p>
+        <h2>Pieces People<br />Stand Next To</h2>
+        <p>Tap any piece to open its page — how it was printed, finished, and put in place.</p>
+      </div>
+      <div class="work-strip" id="homeWork"></div>
+      <p style="margin-top:26px" class="reveal"><a class="btn btn-ghost" href="#/work" style="border-color:var(--line);color:var(--ink)">See All the Work</a></p>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-capabilities">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">Capabilities</p>
+      <h1>Built at a Scale Most Shops Can't Touch</h1>
+      <p>Desktop printers make parts. We make landmarks — giant robots, full-scale replicas, skyscrapers, and props bigger than the people standing next to them. Six capabilities, each with its own page.</p>
+    </div>
+    <figure class="factory-video reveal">
+      <video class="js-factory" src="assets/printer_work_web.mp4" poster="assets/printer_poster.webp" muted loop playsinline preload="metadata" aria-label="Giant gantry printer laying down molten layers in the Apex One plant"></video>
+      <figcaption><b>The Plant at Work</b>A gantry printer laying molten layers on a full-size section. This is running while you read — sections come off machines like this, then get assembled into one big piece.</figcaption>
+    </figure>
+    <figure class="printer-still reveal">
+      <img src="assets/k1_printer.webp" alt="The K1 large-format printer mid-print, its glowing print head laying a fresh layer onto a large curved sculptural section while a technician watches" />
+      <figcaption><b>The K1 at Work</b>Caught mid-layer: the print head laying fresh material onto a curved section about the size of a small car. Large for a single print — and the technician beside it is the scale. Pieces like this come off the K1, then get fitted, joined, and finished into the big work in the gallery.</figcaption>
+    </figure>
+    <div class="tile-grid" id="capTiles" style="padding-bottom:clamp(64px,8vw,96px)"></div>
+  </div>
+</section>
+
+<section class="view" id="view-capability">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:26px">
+      <a class="crumb" href="#/capabilities">← All Capabilities</a>
+      <p class="kicker" id="capKicker">Capability</p>
+      <h1 id="capTitle">—</h1>
+      <p id="capIntro">—</p>
+    </div>
+    <figure class="detail-hero"><img id="capImg" src="assets/mech_assembly.webp" alt="Capability hero image" /></figure>
+    <div class="detail-grid">
+      <div>
+        <h2>What It Takes</h2>
+        <p class="lede" id="capLede">—</p>
+        <ul class="detail-list" id="capList"></ul>
+      </div>
+      <aside class="spec-card">
+        <h3>At a Glance</h3>
+        <div id="capSpecs"></div>
+        <a class="btn btn-amber" href="#/quote">Start This Project</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-work">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">The Work</p>
+      <h1>Scale You Can Stand Next To</h1>
+      <p>Every piece below started as a file, a photo, or an idea. Tap one to open its page and see how it was made.</p>
+    </div>
+    <div class="work-grid" id="workGrid"></div>
+  </div>
+</section>
+
+<section class="view" id="view-piece">
+  <div class="wrap">
+    <div class="page-head" style="padding-bottom:26px">
+      <a class="crumb" href="#/work">← All the Work</a>
+      <p class="kicker" id="pieceKicker">The Work</p>
+      <h1 id="pieceTitle">—</h1>
+      <p id="pieceIntro">—</p>
+    </div>
+    <figure class="detail-hero"><img id="pieceImg" src="assets/mech_assembly.webp" alt="Piece hero image" /></figure>
+    <div class="detail-grid">
+      <div>
+        <h2>How It Was Made</h2>
+        <p class="lede" id="pieceLede">—</p>
+        <ul class="detail-list" id="pieceList"></ul>
+        <p style="margin-top:28px"><a class="btn btn-ghost" id="pieceCapLink" href="#/capabilities" style="border-color:var(--line)">See the Capability Behind It</a></p>
+      </div>
+      <aside class="spec-card">
+        <h3>Piece File</h3>
+        <div id="pieceSpecs"></div>
+        <a class="btn btn-amber" href="#/quote">Build Something Like This</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-showcase">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">360° Showcase</p>
+      <h1>The Giant Robot, Up Close</h1>
+      <p>A giant movie-prop robot on the turntable — a hero prop built for the screen. It turns slowly on its own, or grab it and drag to spin it yourself and read the panel seams where its printed sections join.</p>
+    </div>
+    <figure class="showcase-still reveal">
+      <img src="assets/mech_assembly.webp" alt="Crew assembling the giant movie-prop robot from printed sections in the Apex One plant, a crane lowering its arm into place" />
+      <figcaption>The same robot going together on the shop floor — torso on its stand, one arm coming down off the crane, the crew guiding it home. No single printer run holds a piece this size: it was printed in sections and assembled into one big piece.</figcaption>
+    </figure>
+    <div class="orbit-wrap reveal" id="orbitWrap">
+      <video id="orbitVideo" src="assets/mech_turntable_web.mp4" poster="assets/mech_poster.webp" preload="auto" muted loop playsinline autoplay aria-label="Turntable footage of the giant printed robot prop rotating — drag to spin it yourself"></video>
+      <div class="orbit-hud">
+        <span class="hint">← Drag →</span>
+        <div class="orbit-track"><div class="orbit-fill" id="orbitFill"></div></div>
+        <span class="orbit-deg" id="orbitDeg">0°</span>
+        <button class="spin-btn" id="spinBtn" type="button">Pause Spin</button>
+      </div>
+    </div>
+    <div class="detail-grid">
+      <div>
+        <h2>Small Pieces. One Big Robot.</h2>
+        <p class="lede">This is how everything monumental here gets made. The robot didn't come off one machine in one piece — the torso, arms, head, and joint housings were printed as separate sections, then fitted, joined, and finished until it reads as a single character.</p>
+        <ul class="detail-list">
+          <li><b>Printed in sections</b><span>Torso panels, arms, head, and joint housings each came off the large-format printers separately — sized to the machines, not limited by them.</span></li>
+          <li><b>Assembled by hand</b><span>Sections aligned, bonded, and reinforced by our crew — the heavy arms were crane-set, exactly the way every oversized prop in the gallery comes together.</span></li>
+          <li><b>Finished seamless</b><span>Joins filled, sanded, and coated until the piece reads as one solid object — spin it and try to find the seams.</span></li>
+        </ul>
+      </div>
+      <aside class="spec-card">
+        <h3>Try It Yourself</h3>
+        <div class="spec-row"><span>Control</span><b>Drag left / right to rotate</b></div>
+        <div class="spec-row"><span>Range</span><b>Full 360° turntable</b></div>
+        <div class="spec-row"><span>Hands-free</span><b>It turns on its own — pause it anytime</b></div>
+        <a class="btn btn-amber" href="#/quote">Print Your Piece This Big</a>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-process">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">How It Works</p>
+      <h1>From Idea to Installed</h1>
+      <p>Five stages, one roof, no hand-offs. Here's exactly what happens between your first message and your piece standing in place.</p>
+    </div>
+    <figure class="factory-video reveal">
+      <video class="js-factory" src="assets/printer_work_web.mp4" poster="assets/printer_poster.webp" muted loop playsinline preload="metadata" aria-label="Giant gantry printer laying down molten layers in the Apex One plant"></video>
+      <figcaption><b>Watch It Being Made</b>The gantry printer at work, laying molten layers into a full-size section. Every big piece on this site started exactly like this — one layer at a time.</figcaption>
+    </figure>
+    <div class="process-grid">
+      <div class="reveal">
+        <figure class="process-photo">
+          <img src="assets/mech_assembly.webp" alt="Crew assembling a giant movie-prop robot from printed sections with a crane in the Apex One plant" loading="lazy" />
+          <figcaption>Sections come off the printers, get fitted and joined by hand — here a giant mech prop takes shape — then finished until the seams disappear.</figcaption>
+        </figure>
+        <figure class="process-photo">
+          <img src="assets/k1_printer.webp" alt="The K1 large-format printer mid-print, laying a glowing fresh layer onto a large curved section while a technician watches" loading="lazy" />
+          <figcaption>The K1 mid-print — one large curved section coming up layer by layer, a technician on the run. This is stage 3, where the scale becomes real.</figcaption>
+        </figure>
+        <figure class="process-photo">
+          <img src="assets/print_farm.webp" alt="Rows of large-format printers running in the Apex One shop" loading="lazy" />
+          <figcaption>The print floor — large-format machines running sections around the clock.</figcaption>
+        </figure>
+      </div>
+      <ol class="steps reveal">
+        <li><span class="step-num">1</span><div><h3>Send Your File, Photos, or Idea</h3><p>STL, OBJ, STEP — or no file at all. Send photos or a sketch and we model it for you.</p></div></li>
+        <li><span class="step-num">2</span><div><h3>We Model &amp; Section It</h3><p>Your piece is engineered for size: scaled, hollowed, reinforced, and split into printable sections.</p></div></li>
+        <li><span class="step-num">3</span><div><h3>We Print It Big</h3><p>Large-format printers run your sections — the stage where the scale becomes real.</p></div></li>
+        <li><span class="step-num">4</span><div><h3>Assemble &amp; Finish</h3><p>Sections are joined, seams disappear, and the piece is sanded, primed, painted, or plated.</p></div></li>
+        <li><span class="step-num">5</span><div><h3>Crate, Ship &amp; Install</h3><p>Custom crating protects the piece in transit, and our crew sets it in place at your venue.</p></div></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-about">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">About Us</p>
+      <h1>The Shop That Prints Bigger Than Life</h1>
+      <p>Apex One Manufacturing LLC is a large-format 3D printing shop in Houston, Texas. We exist for the jobs everybody else's printer is too small for.</p>
+    </div>
+    <div class="about-grid">
+      <div class="reveal">
+        <p class="lede">You saw the film on the home page. This is the written version: we design, print, finish, and install oversized pieces — statues and sculptures, movie and set props, trade show centerpieces, giant product replicas, medallions and dimensional signage, and architectural models you can walk around.</p>
+        <p>Most large pieces pass through three or four vendors before they're done — a modeler here, a printer there, a finisher somewhere else, and seams and deadlines suffer at every hand-off. At Apex One it all happens under one roof in Houston. The people who section your piece are down the hall from the people who finish it, and the crew that crates it is the crew that installs it.</p>
+        <p>That single-roof setup is why our pieces read as one solid object instead of an assembly: hollow and reinforced for safe travel, joined and finished until the seams disappear, and coated to read as carved stone, cast bronze, brushed gold, or whatever your reference calls for.</p>
+        <p>We ship and install across all 50 states. If it's too big for everybody else's printer, it's our kind of job.</p>
+        <p style="margin-top:26px"><a class="btn btn-amber" href="#/quote">Start a Project</a></p>
+      </div>
+      <figure class="about-photo reveal">
+        <img src="assets/jet_engine_wide.webp" alt="Full-scale jet engine replica built in the Apex One plant, technicians on a lift beside it for scale" loading="lazy" />
+        <figcaption>Scale is the job: a full-scale engine replica — built for display, film, and training — big enough to need a lift and two technicians just to inspect it.</figcaption>
+      </figure>
+    </div>
+    <div class="values reveal">
+      <div class="value"><b>Scale First</b><span>Life-size is our starting point, not our ceiling. If you can stand next to it, we can print it.</span></div>
+      <div class="value"><b>One Roof</b><span>Modeling, printing, finishing, crating, and installation — one team, one building, no hand-offs.</span></div>
+      <div class="value"><b>Finished, Not Just Printed</b><span>A raw print is the halfway point. Our pieces leave sanded, coated, and ready to be seen up close.</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="view-quote">
+  <div class="wrap">
+    <div class="page-head reveal">
+      <p class="kicker">Get a Quote</p>
+      <h1>Tell Us How Big You're Thinking</h1>
+      <p>Build your project below — pick the type, size, and finish, and watch the summary assemble itself. Send it and we'll come back with a quote and a timeline.</p>
+    </div>
+    <div class="quote-grid">
+      <div class="reveal">
+        <form class="quote-form" id="quoteForm" novalidate>
+          <div class="field"><label for="f-name">Your Name</label><input id="f-name" name="name" type="text" autocomplete="name" required /></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required /></div>
+          <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" /></div>
+          <div class="field"><label for="f-type">Project Type</label>
+            <select id="f-type" name="type" required>
+              <option value="">Select a project type…</option><option>Statue</option><option>Movie Prop</option><option>Trade Show</option><option>Product Replica</option><option>Medallion or Signage</option><option>Architectural Model</option><option>Other</option>
+            </select></div>
+          <div class="field"><label for="f-size">Finished Size</label>
+            <select id="f-size" name="size">
+              <option value="">Select a size range…</option><option>Tabletop (under 2 ft)</option><option>Human scale (2–7 ft)</option><option>Oversize (7–12 ft)</option><option>Monumental (12 ft +)</option><option>Not sure yet</option>
+            </select></div>
+          <div class="field"><label for="f-finish">Finish</label>
+            <select id="f-finish" name="finish">
+              <option value="">Select a finish…</option><option>Painted</option><option>Gold plate look</option><option>Bronze plate look</option><option>Chrome plate look</option><option>Stone / marble look</option><option>Raw print</option><option>Not sure yet</option>
+            </select></div>
+          <div class="field"><label for="f-qty">Quantity</label>
+            <select id="f-qty" name="quantity">
+              <option value="">Select quantity…</option><option>One piece</option><option>A pair</option><option>Small run (3–10)</option><option>Larger run (10+)</option>
+            </select></div>
+          <div class="field"><label for="f-deadline">Deadline</label><input id="f-deadline" name="deadline" type="text" placeholder="Event date or target delivery" /></div>
+          <div class="config-summary" aria-live="polite">
+            <h3>Your Build So Far</h3>
+            <p id="configSummary">Pick a project type, size, and finish — your configuration builds here as you go.</p>
+          </div>
+          <div class="field full"><label for="f-details">Project Details</label><textarea id="f-details" name="details" placeholder="What are we making, where is it going, and what does it need to survive?"></textarea></div>
+          <p class="form-note"><b>Have a file?</b> STL, OBJ, STEP, 3MF — or send photos and we will model it. Mention what you have in the details and we'll tell you exactly where to send it.</p>
+          <button class="btn btn-amber submit-btn" type="submit">Request My Quote</button>
+        </form>
+        <div class="thanks" id="quoteThanks" role="status">
+          <h3>Request Received.</h3>
+          <p>Thank you — your project is in front of the shop. We review every request by hand and reply with a quote and timeline. Need it faster? Call us at <a href="tel:+17135550100" style="color:var(--amber-2)">(713) 555-0100</a>.</p>
+        </div>
+      </div>
+      <aside class="contact-card reveal">
+        <div class="contact-logo"><img src="assets/logo.png" alt="Apex One Manufacturing logo — gold faceted peak with printer nozzle" /><h3 style="margin:0">Talk to the Shop</h3></div>
+        <div class="contact-row"><span>Phone</span><a href="tel:+17135550100">(713) 555-0100</a></div>
+        <div class="contact-row"><span>Email</span><a href="mailto:quotes@apexonemfg.com">quotes@apexonemfg.com</a></div>
+        <div class="contact-row"><span>Shop</span><b>Houston, Texas</b></div>
+        <p class="fine">Statues, props, replicas, medallions, and models — if it's too big for everybody else's printer, it's our kind of job. We ship and install across all 50 states.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <img src="assets/logo.png" alt="" />
+        <div><span class="wm-top">APEX <em>ONE</em> MANUFACTURING LLC</span><p>Large-scale 3D printing — statues, props &amp; showpieces.</p></div>
+      </div>
+      <nav class="foot-nav" aria-label="Footer">
+        <a href="#/capabilities">Capabilities</a><a href="#/work">The Work</a><a href="#/showcase">360° Showcase</a><a href="#/process">Process</a><a href="#/about">About</a><a href="#/quote">Get a Quote</a>
+      </nav>
+      <div class="foot-meta">Houston, Texas<br /><a href="tel:+17135550100">(713) 555-0100</a> · <a href="mailto:quotes@apexonemfg.com">quotes@apexonemfg.com</a></div>
+    </div>
+    <p class="foot-legal">© 2026 Apex One Manufacturing LLC. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+var CAPS=[
+ {id:"statues",num:"06",title:"Monumental Statues & Sculptures",img:"assets/statue_atrium.webp",alt:"A finished monumental classical statue standing in a luxury hotel atrium, visitors looking up at it",
+  short:"Life-size and larger figures finished to read like carved stone, cast bronze, or polished marble.",
+  intro:"Life-size and larger figures for venues, landmarks, and collectors — built from your photos, a 3D scan, or a digital file.",
+  lede:"A statue is the purest version of what we do: one figure, at full scale or bigger, that has to hold up from across the room and from six inches away. We print it in sections, join it by hand, and finish it until it reads as a single carved or cast object.",
+  points:[["From anything","Photos, a 3D scan, an existing file, or a sculptor's reference — we model from whatever you have."],
+          ["Sectioned, then seamless","The figure is split into printable sections, fitted and joined by hand, and finished until the joins disappear."],
+          ["Stone, bronze, or marble","Coatings and hand finishing matched to your reference — carved stone, cast bronze, polished marble, or painted."],
+          ["Set in place","Crated, delivered, and installed by our crew, engineered hollow and reinforced so it travels safely."]],
+  specs:[["Scale","Life-size and larger"],["Starts from","Photos, scan, or file"],["Finishes","Stone, bronze, marble, painted"],["Delivery","Crated, shipped, installed"]]},
+ {id:"props",num:"01",title:"Movie & Set Props",img:"assets/mech_assembly.webp",alt:"Crew assembling a giant movie-prop robot from printed sections with a crane in the Apex One plant",
+  short:"Giant robots, hero props, and set pieces that hold up on camera — printed in sections, assembled by crane and crew, finished to production design.",
+  intro:"Oversized hero props, replicas, and set pieces that hold up on camera and on set.",
+  lede:"A hero prop gets seen closer than anything else we make — the camera does not forgive. Our props are printed light enough to move between takes, tough enough to survive a shoot day, and finished by hand to match your production design exactly.",
+  points:[["Built for camera","Surfaces finished smooth and detailed so the piece holds up in close-up, not just at a distance."],
+          ["Light, not fragile","Hollow reinforced construction keeps oversized pieces movable by a small crew without babying them."],
+          ["Matched to your design","Paint, patina, and metal-plate looks matched to your reference frames and production stills."],
+          ["One hero or a whole set","From a single hero piece to a full environment of oversized elements."]],
+  specs:[["Scale","Oversize to monumental"],["Starts from","Design files or reference"],["Finishes","Painted, gold, bronze, chrome looks"],["Delivery","Crated to set or venue"]]},
+ {id:"tradeshow",num:"02",title:"Trade Show & Brand Displays",img:"assets/tradeshow.webp",alt:"A giant character figure drawing a crowd at a trade show booth",
+  short:"Booth centerpieces and giant product replicas engineered to stop traffic — and to break down, crate, and travel.",
+  intro:"Booth centerpieces, giant product replicas, and photo-op pieces engineered to stop traffic on the show floor.",
+  lede:"On a show floor you have about three seconds of a walking person's attention. A ten-foot version of your product or character takes all three. Our display pieces are built to be photographed, built to survive the circuit, and built to come apart and go back together show after show.",
+  points:[["Made to be photographed","Scale and finish chosen so the piece becomes the photo-op — the thing the whole floor posts."],
+          ["Breaks down, travels","Sectioned construction crates compactly and reassembles on site without a finishing crew."],
+          ["Giant replicas","Your product, mascot, or package reproduced at many times life-size with the details intact."],
+          ["Show after show","Durable coatings and reinforced joins made for repeated assembly, not a single weekend."]],
+  specs:[["Scale","Oversize to monumental"],["Starts from","Product files, photos, brand art"],["Finishes","Brand-matched paint, metal looks"],["Delivery","Crated, shipped, set up"]]},
+ {id:"medallions",num:"04",title:"Medallions, Emblems & Signage",img:"assets/medallion.webp",alt:"A large gold medallion with a star and laurel relief being hand-polished",
+  short:"Large-format medallions, crests, and dimensional signage with real presence — cast-metal looks at a fraction of the weight.",
+  intro:"Large-format medallions, crests, emblems, and dimensional signage with real presence.",
+  lede:"A medallion over a door or a crest on a wall has to read as metal — heavy, permanent, expensive. Ours do, because the finishing is done by hand: relief printed deep, surfaces worked and coated until they carry light like cast and brushed metal, at a weight that mounts almost anywhere.",
+  points:[["Deep, true relief","Crests, laurels, lettering, and emblems modeled with real depth so light and shadow do the work."],
+          ["Cast-metal looks","Brushed gold, bronze, and chrome finishes that read as foundry work across a room."],
+          ["Mounts anywhere","Printed light — pieces hang on standard wall construction where cast metal would need engineering."],
+          ["Indoor or entrance","Finished for lobby walls, facades, and above-door placements."]],
+  specs:[["Scale","Large-format, wall to monumental"],["Starts from","Logo art, crest, or sketch"],["Finishes","Brushed gold, bronze, chrome, painted"],["Delivery","Crated, shipped, installed"]]},
+ {id:"models",num:"03",title:"Architectural Models & Prototypes",img:"assets/arch_complex.webp",alt:"Huge printed architectural city-block model with skyscrapers on a table in the Apex One lab, team reviewing it against a tablet",
+  short:"Large building and site models for presentations and approvals, plus full-size prototypes you can stand next to.",
+  intro:"Large building and site models for presentations and approvals, plus full-size prototypes you can evaluate before committing to production.",
+  lede:"Some decisions can't be made from a rendering. A physical model on the table — or a full-size prototype you can walk around — settles questions a screen never will. We print both: presentation-scale architecture and one-to-one prototypes of products and structures.",
+  points:[["Presentation models","Building and site models sized for the boardroom table, detailed enough for approvals."],
+          ["Full-size prototypes","Stand next to it, walk around it, and evaluate it before committing to production tooling."],
+          ["From your files","We work from architectural drawings, CAD, or concept models and scale them to the room."],
+          ["Finished for the room","Clean presentation finishes that read as intentional, not as raw print."]],
+  specs:[["Scale","Tabletop to full-size 1:1"],["Starts from","Drawings, CAD, concept models"],["Finishes","Presentation white, painted, detailed"],["Delivery","Crated, shipped, set up"]]},
+ {id:"finishing",num:"05",title:"Finishing & Installation",img:"assets/install.webp",alt:"A crane setting a finished monumental statue into place at a venue at dusk",
+  short:"Seam filling, painting, and metal-plate looks — then crating, delivery, and on-site installation. One call, raw print to standing in place.",
+  intro:"Seam filling, sanding, priming, and painting; chrome, gold, and bronze plating looks; then crating, delivery, and on-site installation.",
+  lede:"Printing is the halfway point. Finishing is where a stack of printed sections becomes one object — and installation is where it becomes a landmark. Both happen here, by the same team that printed your piece, so nothing gets lost between vendors.",
+  points:[["Seams disappear","Filling, sanding, and priming by hand until section joins can't be found by eye or by touch."],
+          ["Paint & plate looks","Full paint work plus chrome, gold, and bronze plating looks matched to your reference."],
+          ["Custom crating","Every piece travels in a crate built for it — not packed around it, built for it."],
+          ["Set by our crew","Delivery and on-site installation across all 50 states, by the people who know how the piece comes apart and goes together."]],
+  specs:[["Scope","Finish-only or print-to-installed"],["Finishes","Paint, chrome, gold, bronze looks"],["Logistics","Custom crating, freight, install crew"],["Coverage","All 50 states"]]}
+];
+var PIECES=[
+ {id:"jet-engine",cls:"w-a",cap:"props",title:"Jet Engine — Full-Scale Replica",img:"assets/jet_engine_wide.webp",alt:"Full-scale jet engine replica in the plant, technicians on a lift inspecting the casing sections",
+  line:"A full-scale replica for display, film & training — fan, casing and core printed in sections, assembled as one piece.",
+  intro:"A jet engine at full scale — as a replica. This is a display piece, built for exhibition, film, and training use: it looks like the real machine because it was printed, assembled, and finished like one.",
+  lede:"To be clear about what this is: a full-scale replica, not a working engine — and replicas are real work in our line. No printer runs a piece this size in one pass, and it doesn't need to. The fan, the casing rings, and the core were printed as separate sections, then fitted, joined, and finished until the replica reads as one solid machine.",
+  points:[["Printed in sections","Fan blades, casing segments, and core printed separately, sized to the machines instead of limited by them."],
+          ["Assembled as one","Sections aligned and bonded by the crew — the technicians on the lift are checking casing fit, not posing."],
+          ["Built as a replica","Made for display, film, and training — full-size presence and detail, built to be stood next to, not flown."]],
+  specs:[["Category","Full-scale replica — display / film / training"],["Finish","As-printed metal tones"],["Build","Printed in sections, assembled"],["Final step","Delivered for display"]]},
+ {id:"mech-assembly",cls:"w-b",cap:"props",title:"Giant Mech — Movie Prop Assembly",img:"assets/mech_assembly.webp",alt:"Crew assembling a giant movie-prop robot from printed sections with a crane",
+  line:"A movie robot coming together section by section, by crane and crew.",
+  intro:"Mid-assembly in the plant: a giant mech prop for the screen, its arm coming down off the crane to meet the torso.",
+  lede:"This is the part of moviemaking nobody photographs — a hero prop so big it assembles like construction. Torso, arms, and joints were printed as separate sections, rigged, lifted, and fitted by hand until the robot stood as one character.",
+  points:[["Built like construction","Oversized sections rigged and lifted by crane, guided into place by the crew."],
+          ["Printed in parts","Torso, arms, and joint housings each printed separately, then joined and reinforced."],
+          ["Camera next","From here it goes to finishing — paint, weathering, and detail matched to production design."]],
+  specs:[["Category","Movie / set prop"],["Stage","Assembly"],["Build","Printed sections, crane-set"],["Next","Finishing shop"]]},
+ {id:"prop-variety",cls:"w-c",cap:"props",title:"Oversized Props of Every Kind",img:"assets/prop_variety.webp",alt:"Oversized printed props in the finishing shop — a giant sneaker, a huge yellow coffee cup being painted, a teal chess knight, and a red rocket",
+  line:"Giant sneaker, chess knight, coffee cup, rocket — if it's bigger than life, it's a prop to us.",
+  intro:"One bench in the prop shop: a sneaker the size of a couch, a coffee cup getting its paint, a chess knight taller than the painter, and a rocket waiting its turn.",
+  lede:"Props are the range of this shop in a single frame. A product replica, a game piece at architectural scale, a brand icon, a rocket — all printed, all finished by hand, all bigger than the real thing ever was. If you can name it, we can print it oversized.",
+  points:[["Any object, oversized","Products, icons, characters, and everyday objects reproduced many times life-size."],
+          ["Finished by hand","Paint and detail work done on the bench, piece by piece, until it reads right up close."],
+          ["Made to be seen","Built for sets, displays, photo-ops, and launches — pieces people stand next to and photograph."]],
+  specs:[["Category","Props & replicas"],["Finish","Hand-painted"],["Build","Printed, bench-finished"],["Final step","Delivered to set or venue"]]},
+ {id:"city-model",cls:"w-d",cap:"models",title:"City-Block Architectural Model",img:"assets/arch_complex.webp",alt:"Huge printed architectural city-block model with skyscrapers on a table in the lab",
+  line:"A whole city block — skyscrapers included — printed for the presentation table.",
+  intro:"An entire city block on one table: towers, streets, and massing models printed in the lab and reviewed against the digital plan.",
+  lede:"Developers and architects don't approve towers from renderings alone. This model puts the whole block in the room — every tower at true relative height — so sightlines, massing, and street presence get decided with hands on the buildings, not eyes on a screen.",
+  points:[["Skyscrapers, replicated","Towers printed with facade rhythm and true relative heights across the whole block."],
+          ["Checked against the plan","The team reviews the physical model side by side with the digital files before it ships."],
+          ["Built for the room","Sized for boardrooms and approval hearings — big enough to walk around and point at."]],
+  specs:[["Category","Architectural model"],["Finish","Presentation white / grey"],["Build","Printed towers and base"],["Final step","Crated to the client"]]},
+ {id:"show-centerpiece",cls:"w-e",cap:"tradeshow",title:"Trade Show Centerpiece",img:"assets/tradeshow.webp",alt:"Giant character figure as a trade show centerpiece surrounded by attendees",
+  line:"The piece the whole floor photographs.",
+  intro:"A giant character figure anchoring a trade show booth — built to stop traffic and survive being photographed ten thousand times.",
+  lede:"This centerpiece was engineered backwards from the show floor: big enough to see down the aisle, finished clean enough for close-up phone photos, and sectioned so it crates down, travels, and reassembles at the next show.",
+  points:[["Aisle-stopping scale","Sized to read from down the hall, detailed to hold up in selfies."],
+          ["Breaks down to travel","Sectioned construction, compact crating, fast on-site assembly."],
+          ["Built for the circuit","Reinforced joins and durable coatings for show after show."]],
+  specs:[["Category","Trade show display"],["Finish","Brand-matched paint"],["Build","Sectioned, travel-ready"],["Final step","Set up on the floor"]]},
+ {id:"section-assembly",cls:"w-f",cap:"finishing",title:"Section Assembly — Small Pieces, One Big Build",img:"assets/assembly.webp",alt:"Technicians assembling a large figure from printed sections in the shop",
+  line:"How every big thing here happens: printed in parts, joined seamless.",
+  intro:"Mid-assembly in the shop: technicians fitting printed sections together before the seams are finished out.",
+  lede:"Every monumental piece passes through this moment — separate printed sections becoming one object. Fit is everything: sections are aligned, bonded, and reinforced here, and the finishing that follows is only as good as this joinery. The engine replica, the mech, and this figure all came together exactly this way.",
+  points:[["Fitted by hand","Sections aligned and bonded by technicians, not just machinery."],
+          ["Reinforced inside","Internal structure added while the piece is open, before it closes up."],
+          ["Seams finished next","From here the piece goes to filling, sanding, and coating until the joins vanish."]],
+  specs:[["Category","In production"],["Stage","Assembly"],["Build","Printed sections, hand-joined"],["Next","Finishing shop"]]},
+ {id:"gold-props",cls:"w-a",cap:"props",title:"Hero Prop Finishing — Gold",img:"assets/prop_finishing.webp",alt:"Gold hero props being airbrushed in the finishing shop",
+  line:"Oversized set pieces, hand-finished for camera.",
+  intro:"Oversized hero props in the finishing shop, mid-airbrush — gold work is where cheap shortcuts show up first, so ours is done by hand.",
+  lede:"Gold is the least forgiving finish there is: every seam, layer line, and fingerprint telegraphs through it. These set pieces were sanded and primed until the surface went quiet, then airbrushed in stages to build the metal up evenly.",
+  points:[["Surface first","Extended sanding and priming so the gold lays over a flawless base."],
+          ["Airbrushed by hand","Built up in stages for an even, deep metal read under set lighting."],
+          ["Camera-ready","Finished to hold up in close-up, not just across the room."]],
+  specs:[["Category","Movie / set props"],["Finish","Gold"],["Build","Printed, hand-finished"],["Final step","Delivered to production"]]},
+ {id:"gold-medallion",cls:"w-b",cap:"medallions",title:"Medallion, Brushed Gold",img:"assets/medallion.webp",alt:"Large gold medallion with star and laurel relief being polished",
+  line:"Cast-metal look, printed light enough to mount anywhere.",
+  intro:"A large-format medallion with star and laurel relief, getting its final hand polish before it ships.",
+  lede:"The relief on this piece — star, laurel, lettering — was modeled deep so light does the detailing. Printed light enough to mount on standard wall construction, then finished in brushed gold until it reads as foundry-cast metal.",
+  points:[["Deep relief","Modeled with real depth so the design reads in raking light."],
+          ["Brushed gold finish","Hand-worked coating that carries light like cast and brushed metal."],
+          ["Light enough to hang","Monumental presence without monumental weight or structural work."]],
+  specs:[["Category","Medallion / emblem"],["Finish","Brushed gold"],["Build","Printed relief, hand-polished"],["Final step","Crated and shipped"]]},
+ {id:"venue-install",cls:"w-c",cap:"finishing",title:"Installed at the Venue",img:"assets/install.webp",alt:"Crane installing a finished large piece at a venue at dusk",
+  line:"Crated, delivered, and set by our crew.",
+  intro:"The last lift: a finished monumental piece coming down off the crane at its venue at dusk.",
+  lede:"Installation is part of the job, not an afterthought. The piece traveled in a custom crate, arrived with the crew that built it, and was set by crane and rigging planned around its weight and balance points.",
+  points:[["Custom crating","The crate was built for this piece and this journey."],
+          ["Our crew on site","The people setting it are the people who know how it's built."],
+          ["Planned lift","Rigging and balance points engineered back at the modeling stage."]],
+  specs:[["Category","Installation"],["Stage","Final placement"],["Build","Crated, freighted, crane-set"],["Coverage","All 50 states"]]},
+ {id:"atrium-figure",cls:"w-d",cap:"statues",title:"Monumental Figure",img:"assets/statue_atrium.webp",alt:"Finished monumental statue installed in a luxury atrium",
+  line:"Printed in sections, finished to a stone look, installed in place.",
+  intro:"A classical figure at monumental scale, standing in a luxury atrium — the kind of piece a room gets designed around.",
+  lede:"This figure started as reference photography and a digital model. At this height no single printer run could hold it, so it was engineered into sections, printed, and assembled by hand before the stone-look finish went on.",
+  points:[["Sectioned for scale","Split into reinforced sections sized to the printers, then fitted and joined in the shop."],
+          ["Finished to stone","Seams filled and sanded out, then coated and hand-worked to read as carved stone."],
+          ["Installed in place","Crated in sections, delivered, and set by our crew in the atrium."]],
+  specs:[["Category","Monumental statue"],["Finish","Stone look"],["Build","Printed in sections, seamless"],["Final step","Installed on site"]]}
+]
+function byId(id){return document.getElementById(id);}
+function capById(id){for(var i=0;i<CAPS.length;i++)if(CAPS[i].id===id)return CAPS[i];return CAPS[0];}
+function pieceById(id){for(var i=0;i<PIECES.length;i++)if(PIECES[i].id===id)return PIECES[i];return PIECES[0];}
+var DIAGRAM='<svg width="220" height="150" viewBox="0 0 220 150" fill="none" stroke="#e2a63d" stroke-width="1.6" aria-hidden="true"><path d="M30 132 L30 62 L78 62 L78 132"/><path d="M78 132 L78 30 L128 30 L128 132"/><path d="M128 132 L128 78 L176 78 L176 132"/><path d="M14 132 L192 132" stroke-width="2.2"/><path d="M44 78 h20 M44 94 h20 M44 110 h20 M92 48 h22 M92 64 h22 M92 80 h22 M92 96 h22 M142 94 h20 M142 110 h20" stroke="#948a76"/><path d="M196 132 L196 108 M188 116 L196 106 L204 116" stroke="#e2a63d"/></svg>';
+function mediaHTML(item){return item.img?'<figure><img src="'+item.img+'" alt="'+item.alt+'" loading="lazy" /></figure>':'<div class="diagram" aria-hidden="true">'+DIAGRAM+'</div>';}
+function tileHTML(c){return '<a class="tile" href="#/capability/'+c.id+'">'+mediaHTML(c)+'<div class="tile-body"><span class="tile-num">'+c.num+'</span><h3>'+c.title+'</h3><p>'+c.short+'</p><span class="go">Open Page →</span></div></a>';}
+var CAPS_SORTED=CAPS.slice().sort(function(a,b){return a.num<b.num?-1:1;});
+byId("homeTiles").innerHTML=CAPS_SORTED.map(tileHTML).join("");
+byId("capTiles").innerHTML=CAPS_SORTED.map(tileHTML).join("");
+byId("homeWork").innerHTML=PIECES.slice(0,4).map(function(p){return '<a class="tile" href="#/piece/'+p.id+'"><figure><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" /></figure><div class="tile-body"><h3 style="font-size:19px">'+p.title+'</h3><p>'+p.line+'</p><span class="go">Open Piece →</span></div></a>';}).join("");
+byId("workGrid").innerHTML=PIECES.map(function(p){return '<button type="button" class="work-item '+p.cls+'" data-piece="'+p.id+'" aria-label="Open the page for '+p.title+'"><img src="'+p.img+'" alt="'+p.alt+'" loading="lazy" /><figcaption>'+p.title+'<small>'+p.line+'</small></figcaption></button>';}).join("");
+document.querySelectorAll("[data-piece]").forEach(function(b){b.addEventListener("click",function(){location.hash="#/piece/"+b.getAttribute("data-piece");});});
+function fillDetail(prefix,item){
+  byId(prefix+"Title").textContent=item.title;
+  byId(prefix+"Intro").textContent=item.intro;
+  byId(prefix+"Lede").textContent=item.lede;
+  var img=byId(prefix+"Img");
+  if(item.img){img.parentNode.style.display="";img.src=item.img;img.alt=item.alt;}
+  else{img.parentNode.style.display="none";}
+  byId(prefix+"List").innerHTML=item.points.map(function(pt){return "<li><b>"+pt[0]+"</b><span>"+pt[1]+"</span></li>";}).join("");
+  byId(prefix+"Specs").innerHTML=item.specs.map(function(s){return '<div class="spec-row"><span>'+s[0]+"</span><b>"+s[1]+"</b></div>";}).join("");
+}
+var VIEWS=["home","capabilities","capability","work","piece","showcase","process","about","quote"];
+var NAVMAP={home:"home",capabilities:"capabilities",capability:"capabilities",work:"work",piece:"work",showcase:"showcase",process:"process",about:"about",quote:"quote"};
+var heroVideo=byId("heroVideo");
+function route(){
+  var hash=(location.hash||"#/home").replace(/^#\//,"");
+  var parts=hash.split("/");var name=parts[0]||"home";var arg=parts[1]||"";
+  if(VIEWS.indexOf(name)===-1)name="home";
+  if(name==="capability"){var c=capById(arg);byId("capKicker").textContent="Capability "+c.num+" — Capabilities";fillDetail("cap",c);}
+  if(name==="piece"){var p=pieceById(arg);byId("pieceKicker").textContent="The Work — Piece File";fillDetail("piece",p);var cl=byId("pieceCapLink");cl.href="#/capability/"+p.cap;cl.textContent="See the Capability Behind It — "+capById(p.cap).title;}
+  VIEWS.forEach(function(v){byId("view-"+v).classList.toggle("active",v===name);});
+  document.querySelectorAll("[data-nav]").forEach(function(a){a.classList.toggle("on",a.getAttribute("data-nav")===NAVMAP[name]);});
+  window.scrollTo(0,0);
+  if(name==="home"&&heroStarted){heroVideo.play().catch(function(){});}else{heroVideo.pause();}
+  if(name==="showcase"){try{ov.play().catch(function(){});}catch(e){}}
+  armReveals();
+}
+window.addEventListener("hashchange",route);
+var io=null;
+function armReveals(){
+  var items=document.querySelectorAll(".view.active .reveal:not(.in)");
+  if(window.matchMedia("(prefers-reduced-motion: reduce)").matches||!("IntersectionObserver" in window)){items.forEach(function(el){el.classList.add("in");});return;}
+  if(io)io.disconnect();
+  io=new IntersectionObserver(function(entries){entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target);}});},{threshold:0.05,rootMargin:"0px 0px 12% 0px"});
+  items.forEach(function(el){io.observe(el);});
+  setTimeout(function(){items.forEach(function(el){el.classList.add("in");});},1600);
+}
+var soundBtn=byId("soundBtn"),soundLabel=byId("soundLabel"),heroPlay=byId("heroPlay"),heroStarted=false;
+heroPlay.addEventListener("click",function(){
+  heroStarted=true;
+  try{heroVideo.currentTime=0;}catch(e){}
+  heroVideo.muted=false;heroVideo.volume=1;
+  heroVideo.play().catch(function(){});
+  heroPlay.classList.add("hidden");
+  soundBtn.classList.add("show");
+  soundLabel.textContent="Mute";soundBtn.setAttribute("aria-pressed","false");
+});
+soundBtn.addEventListener("click",function(){
+  heroVideo.muted=!heroVideo.muted;
+  soundLabel.textContent=heroVideo.muted?"Unmute":"Mute";
+  soundBtn.setAttribute("aria-pressed",heroVideo.muted?"true":"false");
+});
+heroVideo.addEventListener("click",function(){
+  if(!heroStarted)return;
+  if(heroVideo.paused){heroVideo.play().catch(function(){});}else{heroVideo.pause();}
+});
+var ov=byId("orbitVideo"),wrap=byId("orbitWrap"),fill=byId("orbitFill"),deg=byId("orbitDeg"),spinBtn=byId("spinBtn");
+var dragging=false,startX=0,startTime=0,spinOn=true;
+function orbitUI(){if(!ov.duration)return;var f=ov.currentTime/ov.duration;fill.style.width=(f*100)+"%";deg.textContent=Math.round(f*360)+"\u00B0";}
+ov.addEventListener("loadedmetadata",orbitUI);
+ov.addEventListener("timeupdate",orbitUI);
+wrap.addEventListener("pointerdown",function(e){if(e.target===spinBtn)return;dragging=true;startX=e.clientX;startTime=ov.currentTime||0;ov.pause();try{wrap.setPointerCapture(e.pointerId);}catch(err){}});
+wrap.addEventListener("pointermove",function(e){if(!dragging||!ov.duration)return;var r=wrap.getBoundingClientRect();var t=startTime+((e.clientX-startX)/r.width)*ov.duration;t=((t%ov.duration)+ov.duration)%ov.duration;ov.currentTime=t;orbitUI();});
+function endDrag(){if(!dragging)return;dragging=false;if(spinOn){ov.play().catch(function(){});}}
+wrap.addEventListener("pointerup",endDrag);
+wrap.addEventListener("pointercancel",endDrag);
+spinBtn.addEventListener("click",function(){
+  spinOn=!spinOn;spinBtn.textContent=spinOn?"Pause Spin":"Auto-Spin";
+  if(spinOn){ov.play().catch(function(){});}else{ov.pause();}
+});
+var factoryVideos=document.querySelectorAll(".js-factory");
+if("IntersectionObserver" in window&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+  var fio=new IntersectionObserver(function(entries){entries.forEach(function(e){var v=e.target;if(e.isIntersecting){v.play().catch(function(){});}else{v.pause();}});},{threshold:0.2});
+  factoryVideos.forEach(function(v){fio.observe(v);});
+}
+var form=byId("quoteForm"),thanks=byId("quoteThanks"),summary=byId("configSummary");
+var fType=byId("f-type"),fSize=byId("f-size"),fFinish=byId("f-finish"),fQty=byId("f-qty");
+function updateSummary(){
+  var parts=[];
+  if(fType.value)parts.push(fType.value);
+  if(fSize.value)parts.push(fSize.value.toLowerCase());
+  if(fFinish.value)parts.push(fFinish.value.toLowerCase()+" finish");
+  if(fQty.value)parts.push(fQty.value.toLowerCase());
+  summary.textContent=parts.length?("Your build: "+parts.join(" · ")+". Add your details below and send — we'll price it and timeline it by hand."):"Pick a project type, size, and finish — your configuration builds here as you go.";
+}
+[fType,fSize,fFinish,fQty].forEach(function(el){el.addEventListener("change",updateSummary);});
+form.addEventListener("submit",function(e){
+  e.preventDefault();
+  if(!form.checkValidity()){form.reportValidity();return;}
+  form.style.display="none";thanks.classList.add("show");
+  thanks.scrollIntoView({behavior:"smooth",block:"center"});
+});
+/* Front-door landing: every fresh open of the site link starts at the
+   beginning — the home page with the commercial at the top — never on
+   whatever page (e.g. the 360° robot showcase) was viewed last time.
+   A copied or restored link can carry an old "#/…" fragment, and phones
+   can restore a page from cache exactly where it was left; both cases
+   are reset to home here. Tapping the site's own menu links afterwards
+   still navigates normally within the visit. */
+try{if("scrollRestoration" in history)history.scrollRestoration="manual";}catch(e){}
+function landOnFrontDoor(){
+  if(location.hash!=="#/home"){
+    try{history.replaceState(null,"","#/home");}
+    catch(e){try{location.hash="#/home";}catch(e2){}}
+  }
+  route();
+  window.scrollTo(0,0);
+}
+window.addEventListener("pageshow",function(e){
+  if(e.persisted)landOnFrontDoor();
+});
+landOnFrontDoor();
+})();
+</script>
+</body>
+</html>
